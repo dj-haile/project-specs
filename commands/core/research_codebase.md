@@ -40,6 +40,7 @@ Then wait for the user's research query.
    - **IMPORTANT**: Use the Read tool WITHOUT limit/offset parameters to read entire files
    - **CRITICAL**: Read these files yourself in the main context before spawning any sub-tasks
    - This ensures you have full context before decomposing the research
+   - If an earlier research document already covers this topic, check it is fresh before relying on it (see **Refreshing an existing research document** below)
 
 2. **Analyze and decompose the research question:**
    - Break down the user's query into composable research areas
@@ -104,6 +105,7 @@ Then wait for the user's research query.
      date: [Current date and time with timezone in ISO format]
      researcher: [Your name]
      git_commit: [Current commit hash]
+     cited_paths: [Every file or directory the document cites, repository-relative]
      branch: [Current branch name]
      repository: [Repository name]
      topic: "[User's Question/Topic]"
@@ -181,6 +183,17 @@ Then wait for the user's research query.
    - Add a new section: `## Follow-up Research [timestamp]`
    - Spawn new sub-agents as needed for additional investigation
    - Continue updating the document
+
+## Refreshing an existing research document
+
+A research document describes the code at its `git_commit`, not the code today. Before reusing one:
+
+1. Run `git diff --stat <git_commit>..HEAD -- <cited_paths>`. If `cited_paths` is missing, use the paths in the document's `file:line` references.
+2. No output: the document is fresh. Use it.
+3. Any output: the document is stale for the changed paths. Re-research only the sections that cite them, then set `git_commit` to the current commit, update `last_updated`, and add `last_updated_note: "Refreshed: <paths> changed since <old commit>"`.
+4. If `git_commit` is not in this repository's history (rebased away, or another repository), treat the whole document as stale.
+
+To keep long-lived research fresh, run this check on a schedule rather than waiting for someone to reuse a stale document.
 
 ## Important notes:
 - Always use parallel Task agents to maximize efficiency and minimize context usage

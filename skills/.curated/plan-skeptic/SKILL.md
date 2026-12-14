@@ -59,6 +59,14 @@ Work through every one of these against the actual plan and codebase:
    changes, config that affects production — that lacks a stated rollback or
    a reversible sequencing. "We'll be careful" is not a rollback plan.
 
+6. **State that outlives one run.** If the plan stores anything a later run
+   reads back (IDs, verdicts, logs, caches, marks a human leaves), check that
+   it says: how an ID stays the same from run to run, what happens when an
+   earlier entry is missing or malformed, and how an entry left unfinished
+   (timed out, out of budget) is picked up again rather than treated as
+   settled. A plan silent on any of these will lose or duplicate state on the
+   second run, which no single-run test catches.
+
 Also surface, when you see them: hidden coupling or shared state the plan
 ignores, ordering hazards between phases, and contract violations the type
 system won't catch (idempotence, thread-safety, invariants).

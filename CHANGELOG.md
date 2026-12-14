@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Research freshness check** (`commands/core/research_codebase.md`): research documents record `cited_paths` in their front matter, and a new "Refreshing an existing research document" section checks a document against `git diff --stat <git_commit>..HEAD -- <cited_paths>` before it is reused, re-researching only the sections whose cited paths changed. `thoughts-analyzer` now reports each document's `git_commit` and flags its code claims as a snapshot, not current fact.
+- **plan-skeptic: state that outlives one run** (`agents/plan-skeptic.md`): a sixth hunt item for plans that store state a later run reads back. The plan must say how IDs stay stable across runs, how a missing or malformed earlier entry is handled, and how an unfinished entry is picked up again.
+
 ## [2.0.0] - 2026-08-24
 
 ### Added

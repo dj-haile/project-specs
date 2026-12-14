@@ -62,6 +62,7 @@ Structure your analysis like this:
 
 ### Document Context
 - **Date**: [When written]
+- **Code as of**: [The document's `git_commit`, or "not recorded"]
 - **Purpose**: [Why this document exists]
 - **Status**: [Is this still relevant/implemented/superseded?]
 
@@ -93,6 +94,7 @@ Structure your analysis like this:
 
 ### Relevance Assessment
 [1-2 sentences on whether this information is still applicable and why]
+[If the document makes claims about code: they describe the code at its `git_commit`. Say so, and name the cited paths the caller should check for later changes. You cannot run git, so never present those claims as current.]
 ```
 
 ## Quality Filters
